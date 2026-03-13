@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Una invitación especial 🎬</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root { 
+            --color-cine: #5e0b0e; 
+            --color-dorado-suave: #8e7d55;
+            --color-fondo: #f5f3f0;
+            --color-texto: #4a4a4a;
+            --color-ticket: #fff9e6; 
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, #fcfaf7 0%, #e2ddd9 100%);
+            font-family: 'Inter', sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        h2 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            font-size: 1.1rem;
+            color: var(--color-texto);
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
+
+        h2 span.nombre {
+            display: block;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--color-cine);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            display: none;
+            background: #ffffff;
+            padding: 40px 20px;
+            border-radius: 28px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+            width: 85%;
+            max-width: 340px;
+            z-index: 2;
+            animation: fadeIn .8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .botones {
+            margin-top: 10px;
+            height: 60px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .wrapper-botones {
+            position: relative;
+            width: 200px; 
+            height: 50px;
+            margin: 0 auto;
+        }
+
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            white-space: nowrap;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        #si {
+            background: var(--color-cine);
+            color: #fdfdfd;
+            box-shadow: 0 5px 15px rgba(94, 11, 14, 0.2);
+            left: 0;
+        }
+
+        #no {
+            background: #f0f0f0;
+            color: #888;
+            right: 0;
+        }
+
+        #ticket {
+            display: none;
+            position: relative;
+            margin: 10px auto 0;
+            width: 280px;
+            background: var(--color-ticket);
+            padding: 25px 20px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+            border-radius: 4px;
+            border: 1px solid #e6d5b8;
+            animation: ticketAnim .8s cubic-bezier(.175,.885,.32,1.275);
+        }
+
+        #ticket::before, #ticket::after {
+            content: "";
+            position: absolute; width: 26px; height: 26px;
+            background: #ffffff; border-radius: 50%;
+            top: 50%; transform: translateY(-50%);
+        }
+        #ticket::before { left: -14px; }
+        #ticket::after { right: -14px; }
+
+        @keyframes ticketAnim {
+            0% { transform: scale(.8) translateY(20px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .ticket-header h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            color: var(--color-dorado-suave);
+            margin: 0 0 15px 0;
+            border-bottom: 1.5px dashed #d1c1a5;
+            padding-bottom: 15px;
+        }
+
+        .ticket-row { display: flex; justify-content: space-between; margin-bottom: 12px; text-align: left; }
+        .label { font-size: 0.6rem; color: #b5a48b; text-transform: uppercase; font-weight: 700; }
+        .value { font-size: 0.85rem; color: #3d3422; font-weight: 600; }
+
+        #mensaje { margin-top: 25px; font-size: 1.05rem; color: var(--color-dorado-suave); font-weight: 600; }
+
+        .qr-container {
+            width: 110px; height: 110px; margin: 15px auto 8px;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 8px; border-radius: 8px; border: 1px solid #d1c1a5;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        .clapper-container {
+            position: absolute; display: flex; flex-direction: column; align-items: center;
+            animation: fadeOut .8s ease forwards 2.5s; z-index: 100;
+        }
+        .clapper { width:120px; height:80px; background:#222; border-radius:8px; position:relative; }
+        .top { width:120px; height:20px; background:repeating-linear-gradient(45deg,white,white 10px,black 10px,black 20px); position:absolute; top:-10px; left:0; transform-origin:left bottom; animation:clap .8s ease infinite; border-radius:4px; }
+        @keyframes clap { 0%,100%{transform:rotate(0)} 50%{transform:rotate(-35deg)} }
+        @keyframes fadeOut { to{opacity:0; visibility:hidden} }
+        .popcorn { position:absolute; font-size:22px; z-index:1; animation:caer linear infinite; pointer-events:none; }
+        @keyframes caer { 0%{transform:translateY(-10vh)} 100%{transform:translateY(110vh)} }
+    
+        #bloqueo{
+        transition: opacity 1.2s ease;
+        }
+        .ocultar-bloqueo{
+        opacity:0;
+        pointer-events:none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="bloqueo" style="
+        position:fixed;
+        top:0;
+        left:0;
+        width:100%;
+        height:100%;
+        background:#111;
+        color:white;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        font-family:Inter, sans-serif;
+        text-align:center;
+        z-index:99999;
+        ">
+
+        <h2 style="font-family:Cinzel,serif;font-size:2rem;margin-bottom:10px;">
+        Estreno programado
+        </h2>
+
+        <p style="opacity:0.8;margin-bottom:20px;">
+        Esta invitación se abrirá en:
+        </p>
+
+        <div id="contador" style="font-size:1.8rem;font-weight:bold;"></div>
+
+    </div>
+
+<audio id="sonidoDing" preload="auto">
+    <source src="ding.mp3" type="audio/mpeg">
+</audio>
+
+<div class="clapper-container" id="claqueta">
+    <div class="clapper"><div class="top"></div></div>
+    <p style="color:#777; font-size: 0.9rem; margin-top:15px;">Preparando el estreno...</p>
+</div>
+
+<div class="container" id="contenido">
+    <h2 id="titulo">
+        <span class="nombre">Antonella,</span>
+        ¿me darías el honor de una noche de cine? 🎬
+    </h2>
+
+    <div class="botones" id="areaBotones">
+        <div class="wrapper-botones">
+            <button id="si" onclick="aceptar()">Sí</button>
+            <button id="no">No</button>
+        </div>
+    </div>
+
+    <div id="ticket">
+        <div class="ticket-header"><h3>Cinema Ticket</h3></div>
+        <div class="ticket-body">
+            <div class="ticket-row">
+                <div><div class="label">Película</div><div class="value">Primera función</div></div>
+                <div style="text-align: right;"><div class="label">Asiento</div><div class="value">VIP / Reservado</div></div>
+            </div>
+            <div class="ticket-row">
+                <div><div class="label">Invitada</div><div class="value">Antonella</div></div>
+                <div style="text-align: right;"><div class="label">Anfitrión</div><div class="value">Manuel</div></div>
+            </div>
+        </div>
+        <div class="qr-container"><div id="qr"></div></div>
+        <p style="font-size:.55rem; color:#7a6a4d; margin:0; letter-spacing:1px; font-weight: bold;">ESCANEAME PARA CONFIRMAR</p>
+    </div>
+
+    <div id="mensaje"></div>
+</div>
+
+<script>
+
+    // hora de estreno (AÑO, MES-1, DIA, HORA, MINUTO)
+const fechaEstreno = new Date(2026, 2, 13, 14, 27, 0);
+
+const contador = document.getElementById("contador");
+const bloqueo = document.getElementById("bloqueo");
+
+function actualizarContador(){
+
+const ahora = new Date();
+const diferencia = fechaEstreno - ahora;
+
+if(diferencia <= 0){
+bloqueo.classList.add("ocultar-bloqueo");
+
+setTimeout(()=>{
+bloqueo.style.display="none";
+},1200);
+clearInterval(timer);
+return;
+}
+
+const horas = Math.floor(diferencia / (1000*60*60));
+const minutos = Math.floor((diferencia % (1000*60*60)) / (1000*60));
+const segundos = Math.floor((diferencia % (1000*60)) / 1000);
+
+contador.innerHTML = `${horas}h ${minutos}m ${segundos}s`;
+
+}
+
+const ahora = new Date();
+
+if (ahora >= fechaEstreno) {
+
+bloqueo.style.display = "none";
+document.getElementById("claqueta").style.display = "none";
+document.getElementById("contenido").style.display = "block";
+iniciarPalomitas();
+
+} else {
+
+actualizarContador();
+const timer = setInterval(actualizarContador,1000);
+
+setTimeout(() => {
+document.getElementById("claqueta").style.display = "none";
+document.getElementById("contenido").style.display = "block";
+iniciarPalomitas();
+}, 3200);
+
+}
+
+    setTimeout(() => {
+        document.getElementById("claqueta").style.display = "none";
+        document.getElementById("contenido").style.display = "block";
+        iniciarPalomitas();
+    }, 3200);
+
+    const botonNo = document.getElementById("no");
+
+    function moverBoton() {
+        const width = botonNo.offsetWidth;
+        const height = botonNo.offsetHeight;
+        
+        const x = Math.random() * (window.innerWidth - width);
+        const y = Math.random() * (window.innerHeight - height);
+
+        botonNo.style.position = "fixed";
+        botonNo.style.left = x + "px";
+        botonNo.style.top = y + "px";
+        botonNo.style.width = width + "px";
+        botonNo.style.transform = "none";
+        botonNo.style.zIndex = "9999";
+    }
+
+    botonNo.addEventListener("mouseover", moverBoton);
+    botonNo.addEventListener("touchstart", (e) => { e.preventDefault(); moverBoton(); });
+
+    function aceptar() {
+
+        const sonido = document.getElementById("sonidoDing");
+
+        if (sonido) {
+            sonido.pause();        // por si estaba reproduciéndose
+            sonido.currentTime = 0;
+            sonido.volume = 0.7;
+
+            const playPromise = sonido.play();
+
+            if (playPromise !== undefined) {
+                playPromise.catch(error => {
+                    console.log("El navegador bloqueó el audio:", error);
+                });
+            }
+        }
+
+        document.getElementById("titulo").style.display = "none";
+        document.getElementById("areaBotones").style.display = "none";
+
+        document.getElementById("mensaje").innerHTML =
+        "Una excelente elección, Antonella. 🍿<br>Nuestro estreno está confirmado.";
+
+        document.getElementById("ticket").style.display = "block";
+
+        setTimeout(generarQR, 200);
+    }
+
+    function generarQR() {
+        const qrDiv = document.getElementById("qr");
+        qrDiv.innerHTML = "";
+        new QRCode(qrDiv, {
+            text: "https://manu333l.github.io/detalle-antoo/confirmacion.html",
+            width: 100, height: 100,
+            colorDark: "#3d3422", colorLight: "#fff9e6",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+    }
+
+    function iniciarPalomitas() {
+        setInterval(() => {
+            const p = document.createElement("div");
+            p.classList.add("popcorn");
+            p.innerHTML = "🍿";
+            p.style.left = Math.random() * 100 + "vw";
+            p.style.animationDuration = (Math.random() * 2 + 3) + "s";
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 4000);
+        }, 800);
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrada Validada</title>
+
+<style>
+:root{
+--rojo-cortina:#800000;
+--rojo-brillo:#a4161a;
+--color-texto:#f5f3f0;
+}
+
+body{
+margin:0;
+height:100vh;
+background:#050505;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+overflow:hidden;
+color:var(--color-texto);
+}
+
+/* PANTALLA */
+
+.pantalla{
+position:relative;
+width:85vw;
+max-width:650px;
+height:380px;
+background:#1a1a1a;
+border-radius:4px;
+box-shadow:0 0 60px rgba(0,0,0,0.5);
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+overflow:hidden;
+border:3px solid #222;
+}
+
+/* CONTENIDO */
+
+.contenido{
+opacity:0;
+animation:aparecer 1.5s ease forwards;
+animation-delay:2.2s;
+padding:20px;
+z-index:2;
+max-width:420px;
+}
+
+/* TITULO */
+
+.titulo{
+font-size:1.6rem;
+font-weight:600;
+letter-spacing:1px;
+margin-bottom:12px;
+color:#ffffff;
+}
+
+/* LINEA SUAVE */
+
+.linea{
+width:50px;
+height:1px;
+background:#666;
+margin:10px auto 20px auto;
+opacity:.6;
+}
+
+/* MENSAJES */
+
+.mensaje{
+font-size:1.15rem;
+color:#d8d8d8;
+margin-bottom:8px;
+}
+
+.submensaje{
+font-size:0.95rem;
+color:#b5b5b5;
+font-style:italic;
+}
+
+.nombre{
+color:#ffffff;
+font-weight:500;
+}
+
+/* CORTINAS */
+
+.cortina{
+position:absolute;
+top:0;
+width:50%;
+height:100%;
+background:repeating-linear-gradient(
+to right,
+var(--rojo-cortina),
+var(--rojo-cortina) 10%,
+var(--rojo-brillo) 15%,
+var(--rojo-cortina) 20%
+);
+z-index:5;
+box-shadow:inset 0 0 40px rgba(0,0,0,0.5);
+}
+
+.izquierda{
+left:0;
+border-right:2px solid rgba(0,0,0,0.3);
+animation:abrirIzq 2.5s cubic-bezier(0.45,0.05,0.55,0.95) forwards;
+}
+
+.derecha{
+right:0;
+border-left:2px solid rgba(0,0,0,0.3);
+animation:abrirDer 2.5s cubic-bezier(0.45,0.05,0.55,0.95) forwards;
+}
+
+@keyframes abrirIzq{
+to{transform:translateX(-95%)}
+}
+
+@keyframes abrirDer{
+to{transform:translateX(95%)}
+}
+
+/* PROYECTOR */
+
+.proyector{
+position:absolute;
+top:0;
+left:50%;
+transform:translateX(-50%);
+width:100%;
+height:100%;
+background:radial-gradient(circle at 50% 0%, rgba(255,255,220,0.12), transparent 70%);
+pointer-events:none;
+z-index:3;
+animation:parpadeoProyector 0.25s infinite;
+}
+
+@keyframes parpadeoProyector{
+0%{opacity:0.85}
+50%{opacity:1}
+100%{opacity:0.9}
+}
+
+@keyframes aparecer{
+from{opacity:0;transform:translateY(10px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="sonidoProyector">
+<source src="proyector.mp3" type="audio/mpeg">
+</audio>
+
+<div class="pantalla">
+
+<div class="proyector"></div>
+
+<div class="cortina izquierda"></div>
+<div class="cortina derecha"></div>
+
+<div class="contenido">
+
+<div class="titulo">
+Entrada validada
+</div>
+
+<div class="linea"></div>
+
+<p class="mensaje">
+Tu salida con Manuel está confirmada 🍿
+</p>
+
+<p class="submensaje">
+Nos vemos el martes para nuestra noche de cine.
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+window.addEventListener("load",()=>{
+
+const sonido=document.getElementById("sonidoProyector");
+
+sonido.volume=0.5;
+
+sonido.play().catch(()=>{
+console.log("Autoplay bloqueado");
+});
+
+document.addEventListener("click",()=>{
+sonido.play();
+});
+
+});
+
+</script>
+
+</body>
+</html>
